@@ -27,8 +27,19 @@ This wiki documents the current `main` branch of [wanxingai/LightAgent](https://
 | Connect MCP tools | [MCP](MCP) |
 | Use reusable Skills | [Skills](Skills) |
 | Build multi-agent workflows | [Multi-Agent](Multi-Agent) |
+| Use Tree of Thought planning | [Tree of Thought](Tree-of-Thought) |
+| Enable self-learning behavior | [Self-Learning](Self-Learning) |
+| Generate tool code | [Tool Generator](Tool-Generator) |
+| Use browser automation | [browser-use Integration](browser-use-Integration) |
 | Debug runs and traces | [Tracing and Debugging](Tracing-and-Debugging) |
+| Connect Langfuse | [Langfuse Observability](Langfuse-Observability) |
 | Configure providers and local models | [Model Providers](Model-Providers) |
+| Check API parameters and return types | [API Reference](API-Reference) |
+| Find runnable examples | [Examples Cookbook](Examples-Cookbook) |
+| Upgrade between versions | [Migration Guide](Migration-Guide) |
+| Understand current constraints | [Known Limitations](Known-Limitations) |
+| Run tests and CI checks | [Testing and CI](Testing-and-CI) |
+| Deploy an app | [Deployment Guide](Deployment-Guide) |
 | Review production safety guidance | [Security](Security) |
 | Check common answers | [FAQ](FAQ) |
 | Track planned work | [Roadmap](Roadmap) |
@@ -43,3 +54,10 @@ This wiki documents the current `main` branch of [wanxingai/LightAgent](https://
 - English README: https://github.com/wanxingai/LightAgent/blob/main/README.md
 - Chinese README: https://github.com/wanxingai/LightAgent/blob/main/README.zh-CN.md
 
+## Documentation Map
+
+- Getting started: [Quick Start](Quick-Start), [Examples Cookbook](Examples-Cookbook), [FAQ](FAQ)
+- Core APIs: [Core Concepts](Core-Concepts), [API Reference](API-Reference), [Migration Guide](Migration-Guide)
+- Capabilities: [Tools](Tools), [Memory](Memory), [MCP](MCP), [Skills](Skills), [Tree of Thought](Tree-of-Thought), [Multi-Agent](Multi-Agent)
+- Operations: [Tracing and Debugging](Tracing-and-Debugging), [Langfuse Observability](Langfuse-Observability), [Testing and CI](Testing-and-CI), [Deployment Guide](Deployment-Guide), [Security](Security)
+- Project process: [Roadmap](Roadmap), [Release Process](Release-Process), [Contributing](Contributing)

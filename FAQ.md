@@ -79,9 +79,12 @@ Common causes:
 
 ## Where are more docs?
 
+- [API Reference](API-Reference)
+- [Examples Cookbook](Examples-Cookbook)
+- [Migration Guide](Migration-Guide)
+- [Known Limitations](Known-Limitations)
 - [Repository README](https://github.com/wanxingai/LightAgent/blob/main/README.md)
 - [Chinese README](https://github.com/wanxingai/LightAgent/blob/main/README.zh-CN.md)
 - [docs/FAQ.md](https://github.com/wanxingai/LightAgent/blob/main/docs/FAQ.md)
 - [Error handling](https://github.com/wanxingai/LightAgent/blob/main/docs/error_handling.md)
 - [Tracing](https://github.com/wanxingai/LightAgent/blob/main/docs/tracing.md)
-
