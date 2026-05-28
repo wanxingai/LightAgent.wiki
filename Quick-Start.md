@@ -1,0 +1,106 @@
+# Quick Start
+
+## Requirements
+
+- Python 3.10 or newer.
+- An OpenAI-compatible chat completion endpoint.
+- A model name, API key, and API base URL.
+
+## Install
+
+```bash
+pip install lightagent
+```
+
+For local development from a checkout:
+
+```bash
+pip install -e .
+```
+
+Memory examples that use Mem0 also need:
+
+```bash
+pip install mem0ai
+```
+
+## Configure Credentials
+
+You can pass credentials directly to `LightAgent`, or set environment variables:
+
+```bash
+export OPENAI_API_KEY="your_api_key"
+export OPENAI_BASE_URL="https://api.openai.com/v1"
+```
+
+## Minimal Agent
+
+```python
+from LightAgent import LightAgent
+
+agent = LightAgent(
+    model="gpt-4.1",
+    api_key="your_api_key",
+    base_url="https://api.openai.com/v1",
+)
+
+response = agent.run("Hello, who are you?")
+print(response)
+```
+
+`agent.run("hello")` returns a string by default. This is the compatibility mode for existing code.
+
+## Structured Result
+
+Use `result_format="object"` when you want metadata in addition to text:
+
+```python
+result = agent.run("Hello", result_format="object")
+
+print(result.content)
+print(result.tool_calls)
+print(result.usage)
+print(result.trace_id)
+print(result.error)
+```
+
+## Streaming
+
+Legacy streaming behavior is still the default when `stream=True`:
+
+```python
+for chunk in agent.run("Write a short note about AI.", stream=True):
+    print(chunk, end="")
+```
+
+For structured streaming events:
+
+```python
+for event in agent.run("Write a short note about AI.", stream=True, result_format="event"):
+    print(event.type, event.data)
+```
+
+## Trace a Run
+
+Tracing is opt-in:
+
+```python
+result = agent.run("Check if tracing works.", result_format="object", trace=True)
+
+print(result.content)
+print(result.trace)
+
+for event in agent.export_trace():
+    print(event["type"], event["data"])
+```
+
+Trace events are intended for debugging and observability. They summarize model requests and tool names instead of storing full prompts by default.
+
+## Next Steps
+
+- Add a tool: [Tools](Tools)
+- Add memory: [Memory](Memory)
+- Connect MCP: [MCP](MCP)
+- Use Skills: [Skills](Skills)
+- Debug failures: [Tracing and Debugging](Tracing-and-Debugging)
+
