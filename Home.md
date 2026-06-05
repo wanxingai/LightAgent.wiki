@@ -1,6 +1,6 @@
 # LightAgent Wiki
 
-LightAgent is a lightweight Python agent framework for building tool-using agents, memory-enabled agents, MCP-connected agents, Skills-first workflows, and simple multi-agent collaboration.
+LightAgent is a lightweight Python agent framework for building tool-using agents, memory-enabled agents, MCP-connected agents, Skills-first workflows, deterministic LightFlow workflows, and simple multi-agent collaboration.
 
 This wiki documents the current `main` branch of [wanxingai/LightAgent](https://github.com/wanxingai/LightAgent). The latest published release may differ from `main`; check [GitHub Releases](https://github.com/wanxingai/LightAgent/releases) when pinning a production version.
 
@@ -13,6 +13,7 @@ This wiki documents the current `main` branch of [wanxingai/LightAgent](https://
 - External memory through a small `store()` and `retrieve()` protocol.
 - MCP integration over stdio and SSE.
 - Skills based on `SKILL.md` files for reusable task instructions.
+- LightFlow for deterministic DAG-style multi-step workflows.
 - LightSwarm for simple multi-agent routing.
 - Optional structured run results, stream events, and trace events.
 
@@ -26,6 +27,7 @@ This wiki documents the current `main` branch of [wanxingai/LightAgent](https://
 | Add memory safely | [Memory](Memory) |
 | Connect MCP tools | [MCP](MCP) |
 | Use reusable Skills | [Skills](Skills) |
+| Build deterministic multi-step workflows | [LightFlow](LightFlow) |
 | Build multi-agent workflows | [Multi-Agent](Multi-Agent) |
 | Use Tree of Thought planning | [Tree of Thought](Tree-of-Thought) |
 | Enable self-learning behavior | [Self-Learning](Self-Learning) |
@@ -58,6 +60,6 @@ This wiki documents the current `main` branch of [wanxingai/LightAgent](https://
 
 - Getting started: [Quick Start](Quick-Start), [Examples Cookbook](Examples-Cookbook), [FAQ](FAQ)
 - Core APIs: [Core Concepts](Core-Concepts), [API Reference](API-Reference), [Migration Guide](Migration-Guide)
-- Capabilities: [Tools](Tools), [Memory](Memory), [MCP](MCP), [Skills](Skills), [Tree of Thought](Tree-of-Thought), [Multi-Agent](Multi-Agent)
+- Capabilities: [Tools](Tools), [Memory](Memory), [MCP](MCP), [Skills](Skills), [LightFlow](LightFlow), [Tree of Thought](Tree-of-Thought), [Multi-Agent](Multi-Agent)
 - Operations: [Tracing and Debugging](Tracing-and-Debugging), [Langfuse Observability](Langfuse-Observability), [Testing and CI](Testing-and-CI), [Deployment Guide](Deployment-Guide), [Security](Security)
 - Project process: [Roadmap](Roadmap), [Release Process](Release-Process), [Contributing](Contributing)

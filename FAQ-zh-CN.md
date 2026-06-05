@@ -2,7 +2,25 @@
 
 ## LightAgent 是什么？
 
-LightAgent 是一个轻量级 Python Agent 框架，用于构建支持工具调用、记忆、MCP、Skills、思维树、结构化结果、Tracing 和简单多智能体协作的 Agent 应用。
+LightAgent 是一个轻量级 Python Agent 框架，用于构建支持工具调用、记忆、MCP、Skills、思维树、结构化结果、Tracing、确定性 LightFlow 工作流和简单多智能体协作的 Agent 应用。
+
+## LightFlow 是什么？
+
+LightFlow 是 v0.8.0 新增的工作流层，用于确定性的多步骤 Agent 执行。它支持命名步骤、依赖关系、步骤级重试、输出传递和工作流级 trace 事件。
+
+```python
+from LightAgent import LightFlow
+
+flow = (
+    LightFlow()
+    .step("research", agent=research_agent)
+    .step("write", agent=writer_agent, depends_on=["research"])
+)
+
+result = flow.run("Analyze this company", trace=True)
+```
+
+更多内容见 [LightFlow](LightFlow)。
 
 ## `agent.run("hello")` 还兼容吗？
 

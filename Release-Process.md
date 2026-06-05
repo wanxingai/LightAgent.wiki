@@ -10,6 +10,7 @@ Use semantic version-like tags:
 v0.6.5
 v0.7.0
 v0.7.5
+v0.8.0
 ```
 
 Suggested meaning:
@@ -31,8 +32,8 @@ Suggested meaning:
 ## Local Checks
 
 ```bash
-python -m compileall -q LightAgent tests/test_v065_core.py tests/test_v070_tracing.py tests/test_memory_policy.py
-PYTHONPATH=. python -m pytest -q tests/test_v065_core.py tests/test_v070_tracing.py tests/test_memory_policy.py
+python -m compileall -q LightAgent tests/test_v065_core.py tests/test_v070_tracing.py tests/test_memory_policy.py tests/test_lightflow.py
+PYTHONPATH=. python -m pytest -q tests/test_v065_core.py tests/test_v070_tracing.py tests/test_memory_policy.py tests/test_lightflow.py
 ```
 
 ## GitHub Release Notes
@@ -51,4 +52,3 @@ A good release note includes:
 - Verify package publishing if PyPI is part of the release.
 - Announce the release with links to the README, Wiki, and examples.
 - Open follow-up issues for known limitations or deferred work.
-

@@ -11,6 +11,7 @@
 - optional Tree-of-Thought planning
 - optional tracing and debug logging
 - optional MCP tool registration
+- optional LightFlow workflow composition
 
 Typical constructor:
 
@@ -42,11 +43,28 @@ At a high level, `agent.run()` performs these steps:
 9. Execute model-selected tools when tool calls are returned.
 10. Return a string, `RunResult`, legacy stream generator, or `StreamEvent` generator.
 
+## LightFlow Workflows
+
+`LightFlow` sits above individual agents. It does not replace `LightAgent.run()`; it coordinates multiple agent runs as named deterministic steps.
+
+Use `LightFlow` when the workflow shape is known in advance:
+
+- research then write
+- extract then validate then summarize
+- classify then route to a fixed follow-up step
+- run independent steps and combine their outputs
+
+Each step has a unique name, an agent, optional dependencies, optional runtime tools, and an optional custom `query` builder. Dependency outputs are available to later steps through the flow context.
+
 ## Main Public Objects
 
 | Object | Purpose |
 | --- | --- |
 | `LightAgent` | Main agent runtime |
+| `LightFlow` | Deterministic DAG-style workflow runner for named agent steps |
+| `LightFlowStep` | Step configuration used by `LightFlow.step()` |
+| `LightFlowStepResult` | Structured result for one completed or failed flow step |
+| `LightFlowResult` | Structured result for the whole flow |
 | `LightSwarm` | Simple multi-agent registration and handoff helper |
 | `ToolRegistry` | Stores tool metadata and callable mappings |
 | `ToolLoader` | Loads named tools from a tools directory |
@@ -75,4 +93,3 @@ At a high level, `agent.run()` performs these steps:
 - Structured results and structured streaming events are opt-in.
 - `result_format="event"` requires `stream=True`.
 - `result_format="object"` and `result_format="dict"` are non-streaming modes.
-

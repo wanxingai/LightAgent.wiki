@@ -2,7 +2,25 @@
 
 ## What is LightAgent?
 
-LightAgent is a lightweight Python framework for building agents with tools, memory, MCP integrations, Skills, Tree-of-Thought planning, structured results, tracing, and simple multi-agent routing.
+LightAgent is a lightweight Python framework for building agents with tools, memory, MCP integrations, Skills, Tree-of-Thought planning, structured results, tracing, deterministic LightFlow workflows, and simple multi-agent routing.
+
+## What is LightFlow?
+
+LightFlow is the v0.8.0 workflow layer for deterministic multi-step agent execution. It lets you define named steps, dependencies, per-step retries, output passing, and flow-level trace events.
+
+```python
+from LightAgent import LightFlow
+
+flow = (
+    LightFlow()
+    .step("research", agent=research_agent)
+    .step("write", agent=writer_agent, depends_on=["research"])
+)
+
+result = flow.run("Analyze this company", trace=True)
+```
+
+See [LightFlow](LightFlow).
 
 ## Is `agent.run("hello")` still compatible?
 
@@ -85,6 +103,7 @@ Common causes:
 - [Known Limitations](Known-Limitations)
 - [Repository README](https://github.com/wanxingai/LightAgent/blob/main/README.md)
 - [Chinese README](https://github.com/wanxingai/LightAgent/blob/main/README.zh-CN.md)
+- [LightFlow](LightFlow)
 - [docs/FAQ.md](https://github.com/wanxingai/LightAgent/blob/main/docs/FAQ.md)
 - [Error handling](https://github.com/wanxingai/LightAgent/blob/main/docs/error_handling.md)
 - [Tracing](https://github.com/wanxingai/LightAgent/blob/main/docs/tracing.md)

@@ -36,6 +36,26 @@ Trace events can include:
 
 Model request traces summarize metadata such as model name, stream mode, message count, and tool names. They do not store full prompt content by default.
 
+## LightFlow Trace Events
+
+LightFlow uses flow-level trace events when `trace=True` is passed to `flow.run()`:
+
+```python
+result = flow.run("Analyze this company", trace=True)
+
+for event in result.trace:
+    print(event["type"], event["data"])
+```
+
+Flow trace events include:
+
+- `flow_start`
+- `step_start`
+- `step_end`
+- `flow_end`
+
+Step results can also preserve the underlying agent trace when the step agent returns a structured `RunResult`.
+
 ## Structured Streaming Events
 
 ```python
@@ -89,4 +109,3 @@ More detail:
 
 - [Tracing docs](https://github.com/wanxingai/LightAgent/blob/main/docs/tracing.md)
 - [Error handling docs](https://github.com/wanxingai/LightAgent/blob/main/docs/error_handling.md)
-

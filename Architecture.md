@@ -29,6 +29,16 @@ OpenAI-compatible Chat Completion
           +-- Built-in tools
           +-- MCP tools
           +-- Skill tools
+
+LightFlow
+   |
+   +-- Step dependency validation
+   +-- Per-step retries
+   +-- Dependency output passing
+   +-- Flow trace events
+   |
+   v
+Named LightAgent.run() steps
 ```
 
 ## Main Modules
@@ -36,6 +46,7 @@ OpenAI-compatible Chat Completion
 | Module | Responsibility |
 | --- | --- |
 | `core.py` | `LightAgent`, run loop, tool calling, memory context, swarm handoff |
+| `flow.py` | `LightFlow`, step dependency execution, flow results, flow trace events |
 | `tools.py` | Tool registry, dynamic loading, async dispatch |
 | `protocol.py` | `MemoryProtocol` and `MemoryPolicy` |
 | `result.py` | `RunResult` and `StreamEvent` |
@@ -52,6 +63,7 @@ OpenAI-compatible Chat Completion
 - Memory through `store()` and `retrieve()`.
 - MCP tools through `setup_mcp()`.
 - Skills through `SKILL.md` directories.
+- Deterministic workflow composition through `LightFlow`.
 - External tracing through `tracetools`.
 
 ## Design Principle
@@ -63,5 +75,4 @@ Keep the framework small and let applications own domain policy:
 - high-risk action approval
 - memory governance
 - deployment topology
-- business workflow orchestration
-
+- business workflow orchestration above or around `LightFlow`

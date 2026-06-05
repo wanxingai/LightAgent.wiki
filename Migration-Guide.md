@@ -8,7 +8,40 @@ This guide covers practical upgrades across recent LightAgent versions.
 - Existing `agent.run(query, stream=True, user_id=user_id)` code remains compatible.
 - Structured results are opt-in through `result_format`.
 - Tracing is opt-in through `trace=True`.
+- LightFlow is additive in v0.8.0; existing `LightAgent` and `LightSwarm` calls do not need to change.
 - Memory isolation is stronger when `MemoryPolicy` or `memory_namespace` is configured.
+
+## v0.7.0 to v0.8.0
+
+### LightFlow
+
+v0.8.0 adds `LightFlow` for deterministic multi-step workflows. It is an additive API, so existing code such as `agent.run("hello")`, streaming runs, tools, memory, Skills, and LightSwarm remains compatible.
+
+Import `LightFlow` only when you want workflow orchestration:
+
+```python
+from LightAgent import LightAgent, LightFlow
+
+flow = (
+    LightFlow()
+    .step("research", agent=research_agent)
+    .step("write", agent=writer_agent, depends_on=["research"])
+)
+
+result = flow.run("Analyze this company", trace=True)
+print(result.content)
+```
+
+Use `LightFlow` for fixed DAG-style workflows. Continue using `LightSwarm` when you want model-directed handoff between agents.
+
+The initial v0.8.0 scope is non-streaming workflow execution. Durable execution, human approval nodes, and resume support are planned for later versions.
+
+Validation and examples:
+
+```bash
+PYTHONPATH=. python -m pytest -q tests/test_lightflow.py
+python example/10.lightflow.py
+```
 
 ## v0.6.4 to v0.6.5
 
@@ -129,5 +162,5 @@ Do not use the old `OPENAI_API_BASE` name in new examples.
 6. Run memory examples with stable `user_id`.
 7. Add `MemoryPolicy` for shared memory backends.
 8. Use `trace=True` when debugging new failures.
-9. Run focused tests before opening a PR.
-
+9. Use `LightFlow` when a task needs deterministic multi-step orchestration.
+10. Run focused tests before opening a PR.

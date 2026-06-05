@@ -14,10 +14,11 @@ Recent work has improved:
 - tool argument validation
 - memory namespace policy
 - trace event export
+- deterministic LightFlow workflow orchestration
 - CI coverage across Python 3.10, 3.11, and 3.12
 - contributor, security, and issue templates
 
-## v0.7.x: Guardrails and Runtime Safety
+## Runtime Safety Backlog
 
 Goal: make tool use, memory use, and final responses safer under explicit policy.
 
@@ -33,6 +34,8 @@ Expected outcome: production users can constrain actions and memory behavior wit
 
 ## v0.8.0: LightFlow Workflow Orchestration
 
+Status: released.
+
 Goal: add deterministic workflow orchestration without turning LightAgent into a heavy framework.
 
 Proposed shape:
@@ -47,13 +50,18 @@ flow.step("write", agent=writer_agent, depends_on=["analyze"])
 result = flow.run("Analyze this company")
 ```
 
-Planned work:
+Delivered:
 
 - DAG-style step orchestration
 - explicit step input and output passing
 - step-level retry policies
-- manual approval nodes
+- result formats: `object`, `str`, and `dict`
 - flow traces using the same trace event system
+
+Deferred to later versions:
+
+- manual approval nodes
+- durable execution and resume support
 
 ## v0.8.5: Human in the Loop
 
@@ -101,4 +109,3 @@ Open an issue with:
 - compatibility impact
 
 Use existing priority labels when available: `priority:p0`, `priority:p1`, and `priority:p2`.
-

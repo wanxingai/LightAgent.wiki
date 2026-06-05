@@ -19,8 +19,8 @@ pip install -e .
 ## Run Focused Tests
 
 ```bash
-python -m compileall -q LightAgent tests/test_v065_core.py tests/test_v070_tracing.py tests/test_memory_policy.py
-PYTHONPATH=. python -m pytest -q tests/test_v065_core.py tests/test_v070_tracing.py tests/test_memory_policy.py
+python -m compileall -q LightAgent tests/test_v065_core.py tests/test_v070_tracing.py tests/test_memory_policy.py tests/test_lightflow.py
+PYTHONPATH=. python -m pytest -q tests/test_v065_core.py tests/test_v070_tracing.py tests/test_memory_policy.py tests/test_lightflow.py
 ```
 
 ## Pull Request Checklist
@@ -36,4 +36,3 @@ PYTHONPATH=. python -m pytest -q tests/test_v065_core.py tests/test_v070_tracing
 - Issues: https://github.com/wanxingai/LightAgent/issues
 - Pull requests: https://github.com/wanxingai/LightAgent/pulls
 - Releases: https://github.com/wanxingai/LightAgent/releases
-

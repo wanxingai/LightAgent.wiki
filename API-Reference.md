@@ -7,6 +7,10 @@ This page summarizes the public API surface used by most LightAgent applications
 ```python
 from LightAgent import (
     LightAgent,
+    LightFlow,
+    LightFlowResult,
+    LightFlowStep,
+    LightFlowStepResult,
     LightSwarm,
     MemoryPolicy,
     MemoryProtocol,
@@ -210,6 +214,80 @@ response = swarm.run(agent=agent_a, query="Route this task.", stream=False)
 | `register_agent(*agents)` | Registers one or more `LightAgent` instances by name. |
 | `run(agent, query, stream=False)` | Runs a registered entry agent with swarm handoff enabled. |
 
+## LightFlow
+
+```python
+flow = (
+    LightFlow()
+    .step("research", agent=research_agent)
+    .step("write", agent=writer_agent, depends_on=["research"], max_retry=2)
+)
+
+result = flow.run(
+    "Analyze this company",
+    user_id="default_user",
+    trace=True,
+    result_format="object",
+)
+```
+
+`LightFlow` runs named `LightAgent` steps in dependency order. It is available in v0.8.0 and is additive; existing `LightAgent` and `LightSwarm` code does not need to change.
+
+| Method | Purpose |
+| --- | --- |
+| `step(name, *, agent, depends_on=None, query=None, tools=None, max_retry=1, metadata=None)` | Adds one named step and returns the flow for chaining. |
+| `run(query, *, user_id="default_user", trace=False, result_format="object")` | Runs the flow and returns `LightFlowResult`, `str`, or `dict`. |
+
+Step parameters:
+
+| Parameter | Notes |
+| --- | --- |
+| `name` | Unique step name. |
+| `agent` | Object with a compatible `run()` method, usually `LightAgent`. |
+| `depends_on` | List of step names that must complete before this step. |
+| `query` | Optional callable that receives flow context and returns the step prompt. |
+| `tools` | Optional runtime tools for this step. |
+| `max_retry` | Step-local retry count. Must be at least 1. |
+| `metadata` | Optional per-step metadata for application use. |
+
+Supported `result_format` values:
+
+| Value | Return type |
+| --- | --- |
+| `object` | `LightFlowResult` |
+| `str` | Final content string |
+| `dict` | Serializable dictionary |
+
+LightFlow validates duplicate step names, missing dependencies, dependency cycles, invalid retry counts, and agents without `run()`.
+
+## LightFlowResult
+
+```python
+@dataclass
+class LightFlowResult:
+    content: str
+    steps: list[LightFlowStepResult] = field(default_factory=list)
+    trace_id: str | None = None
+    trace: list[dict] = field(default_factory=list)
+    error: str | None = None
+```
+
+`result.success` is `True` when `error is None`. `str(result)` returns `result.content`.
+
+## LightFlowStepResult
+
+```python
+@dataclass
+class LightFlowStepResult:
+    name: str
+    content: str
+    error: str | None = None
+    attempts: int = 1
+    trace: list[dict] = field(default_factory=list)
+```
+
+`LightFlowStep` is the configuration object created by `LightFlow.step()`.
+
 ## Error Helpers
 
 ```python
@@ -217,4 +295,3 @@ from LightAgent import LightAgentError, classify_exception, format_lightagent_er
 ```
 
 Common error codes include `LA-401`, `LA-404`, `LA-413`, `LA-429`, `LA-JSON`, and `LA-TOOL`.
-

@@ -11,6 +11,7 @@
 - [Memory](Memory)
 - [MCP](MCP)
 - [Skills](Skills)
+- [LightFlow](LightFlow)
 - [Tree of Thought](Tree-of-Thought)
 - [Self-Learning](Self-Learning)
 - [Multi-Agent](Multi-Agent)
