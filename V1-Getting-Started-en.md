@@ -6,7 +6,18 @@ Applies to [LightAgent v1.0.0](https://github.com/wanxingai/LightAgent/releases/
 
 ## 1. Choose how to install
 
-The base package is enough for chat, Python tools, Skills, workflows, and local tracing. Select extras for the external integrations you need, or use `all` to install every optional Python dependency at once. These are **the same LightAgent package**, not different versions. Choose one of the following:
+**Installation from PyPI and installation from source are alternatives. Choose one.** Create an isolated virtual environment first. This release's CI covers Python 3.10–3.13:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+On Windows PowerShell, activate it with `.\.venv\Scripts\Activate.ps1`.
+
+### Option 1: Install from PyPI (recommended)
+
+pip downloads the published package; no Git or source checkout is required. Choose **one** command below: the base package for core features, selected extras for specific integrations, or `all` for every optional Python dependency.
 
 ```bash
 pip install lightagent
@@ -14,18 +25,29 @@ pip install 'lightagent[mcp,mem0]'
 pip install 'lightagent[all]'
 ```
 
-Without a version pin, pip resolves the package from your configured index. To pin PyPI v1.0.0, use `pip install 'lightagent==1.0.0'` or `pip install 'lightagent[all]==1.0.0'`. The [base and optional dependencies table](V1-Operations-and-Migration-en#choose-optional-dependencies) explains what each extra installs and what you still need to configure.
+These commands install the same package with different optional dependencies. To pin PyPI v1.0.0, use `pip install 'lightagent==1.0.0'` or `pip install 'lightagent[all]==1.0.0'`.
 
-Use an isolated virtual environment with Python 3.10–3.13, the versions verified by this release's CI. These commands install the GitHub tag, regardless of which version is on PyPI:
+### Option 2: Install from GitHub source
+
+Git is required. pip fetches the `v1.0.0` source tag from GitHub and builds LightAgent locally instead of downloading the LightAgent package from PyPI. Dependencies are still typically resolved from the package index. You do not need to run Option 1 first.
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
 python -m pip install 'git+https://github.com/wanxingai/LightAgent.git@v1.0.0'
+```
+
+To install from source with all optional dependencies, use this instead:
+
+```bash
+python -m pip install 'lightagent[all] @ git+https://github.com/wanxingai/LightAgent.git@v1.0.0'
+```
+
+### Verify the installed version
+
+```bash
 python -c 'from LightAgent import __version__; print(__version__)'
 ```
 
-On Windows PowerShell, activate the environment with `.venv\Scripts\Activate.ps1`. An ordinary Agent does not require Codex, Docker, LightResearch, the MCP SDK, or a database. See [Deployment and Verification](V1-Operations-and-Migration-en) for optional dependencies.
+An ordinary Agent does not require Codex, Docker, LightResearch, the MCP SDK, or a database. See the [base and optional dependencies table](V1-Operations-and-Migration-en#choose-optional-dependencies) for what each extra installs and what you still need to configure.
 
 ## 2. Start a conversation with the native backend
 

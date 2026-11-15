@@ -6,7 +6,18 @@
 
 ## 1. 选择安装方式
 
-如果只需要对话、Python 工具、Skills、工作流或本地 Trace，安装基础包即可。需要外部集成时再选择对应的 extra；想一次装齐可选 Python 依赖时使用 `all`。它们是**同一个 LightAgent 包**，不是不同版本。下面三种命令按需选择一种：
+**PyPI 安装和源码安装是两种独立方式，任选其一即可。** 建议先创建独立虚拟环境。该版本的 CI 覆盖 Python 3.10–3.13：
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+Windows PowerShell 激活命令：`.\.venv\Scripts\Activate.ps1`。
+
+### 方式一：从 PyPI 安装（推荐）
+
+pip 下载已发布的包，无需 Git 或源码检出。下面的命令按需选**一条**：只用核心功能选基础包，只需要某些集成选指定 extras，需要所有可选 Python 依赖则选 `all`。
 
 ```bash
 pip install lightagent
@@ -14,18 +25,29 @@ pip install 'lightagent[mcp,mem0]'
 pip install 'lightagent[all]'
 ```
 
-不指定版本时，pip 从配置的包索引解析；要固定 PyPI 的 v1.0.0，可用 `pip install 'lightagent==1.0.0'` 或 `pip install 'lightagent[all]==1.0.0'`。完整的 [基础与可选依赖对照表](V1-Operations-and-Migration#选择可选依赖) 说明每个 extra 装什么、还需要哪些配置。
+这些命令安装的是同一个包，区别只在于可选依赖。要固定 PyPI 的 v1.0.0，使用 `pip install 'lightagent==1.0.0'` 或 `pip install 'lightagent[all]==1.0.0'`。
 
-建议用 Python 3.10–3.13 和独立虚拟环境。这四个版本是该发布的 CI 验证范围。以下命令固定到 GitHub 标签，不依赖 PyPI 上的当前版本：
+### 方式二：从 GitHub 源码安装
+
+需要 Git。pip 会从 GitHub 拉取 `v1.0.0` 标签的源码，并在本地构建 LightAgent，而不是下载 PyPI 上的 LightAgent 包。依赖仍通常从包索引解析。不必先执行方式一。
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
 python -m pip install 'git+https://github.com/wanxingai/LightAgent.git@v1.0.0'
+```
+
+需要源码安装同时带全部可选依赖时，改用：
+
+```bash
+python -m pip install 'lightagent[all] @ git+https://github.com/wanxingai/LightAgent.git@v1.0.0'
+```
+
+### 验证已安装版本
+
+```bash
 python -c 'from LightAgent import __version__; print(__version__)'
 ```
 
-Windows PowerShell 激活虚拟环境用 `.venv\Scripts\Activate.ps1`。普通 Agent 不需要 Codex、Docker、LightResearch、MCP SDK 或数据库。可选依赖见 [部署与验收](V1-Operations-and-Migration)。
+普通 Agent 不需要 Codex、Docker、LightResearch、MCP SDK 或数据库。每个 extra 安装的依赖和配置要求见 [基础与可选依赖对照表](V1-Operations-and-Migration#选择可选依赖)。
 
 ## 2. 用原生后端发起对话
 
