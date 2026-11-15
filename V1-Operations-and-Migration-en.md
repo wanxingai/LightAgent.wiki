@@ -6,21 +6,34 @@ Applies to [LightAgent v1.0.0](https://github.com/wanxingai/LightAgent/releases/
 
 ## Choose optional dependencies
 
-The base install includes Skills and PyYAML. There is no `skills` extra. Install integrations as needed; for example, MCP and Langfuse:
+The base package directly depends on the OpenAI SDK, HTTPX, jsonschema, and PyYAML. Native Agents, Python tools, Skills, core workflows (LightFlow and LightDAG), local tracing, and the built-in memory protocol do not require extras. There is no `skills` extra. The base package does not install a model service.
 
 ```bash
-python -m pip install 'lightagent[mcp,langfuse] @ git+https://github.com/wanxingai/LightAgent.git@v1.0.0'
+pip install lightagent
+pip install 'lightagent[mcp,langfuse]'
+pip install 'lightagent[all]'
 ```
 
-| Extra | Purpose | Required for basic use? |
+The first command installs the base package. The second adds only MCP and Langfuse dependencies. The third adds all the SDKs below. You can add extras to an environment that already has the base package. Pin PyPI with `==1.0.0` or install directly from the GitHub tag:
+
+```bash
+pip install 'lightagent[all]==1.0.0'
+python -m pip install 'lightagent[all] @ git+https://github.com/wanxingai/LightAgent.git@v1.0.0'
+```
+
+This table is based on [PyPI v1.0.0](https://pypi.org/project/lightagent/1.0.0/) and the [tagged package configuration](https://github.com/wanxingai/LightAgent/blob/v1.0.0/pyproject.toml). All SDKs below are optional.
+
+| Extra | Python dependency | When you need it |
 | --- | --- | --- |
-| `mcp` | MCP SDK, tool connections, and stdio serving | No. The Codex App Server dynamic bridge does not need MCP transport either. |
-| `mem0` | Mem0 memory backend | No. Custom adapters do not require Mem0. |
-| `langfuse` | External Langfuse observability | No. Local tracing is unaffected. |
-| `litellm` | LiteLLM model routing | No. An ordinary OpenAI-compatible connection does not need it. |
-| `oss`, `nos` | boto3 object storage integrations | No. Install according to the tools you use. |
-| `signing` | Ed25519 Provider verification | No. Opt-in signing fails closed if its dependency is missing. |
-| `all` | All of the Python extras above | Does not install the Codex CLI, a browser, Docker, or LightResearch. |
+| `mcp` | `mcp` | Connect to MCP tool servers or serve MCP over stdio. The Codex dynamic tool bridge itself does not require it. |
+| `mem0` | `mem0ai` | Use Mem0 as a memory backend. Custom adapters and SharedMemoryPool do not need it. |
+| `langfuse` | `langfuse` | Send traces to Langfuse. Local tracing does not need it. |
+| `litellm` | `litellm` | Use LiteLLM model routing. An ordinary OpenAI-compatible connection does not need it. |
+| `oss` or `nos` | `boto3` | Use the corresponding object storage tools. Both extras install the same SDK. |
+| `signing` | `cryptography` | Verify Ed25519 Provider signatures. |
+| `all` | All the SDKs above | Use several integrations or set up a full development environment. For production, prefer only the extras you use. |
+
+`all` **installs Python dependencies only**. It does not enable integrations, write credentials, or install the Codex CLI, Docker, a browser, external services, or LightResearch. Set up service URLs, permissions, and credentials separately for the features you use.
 
 ## Repeatable offline verification
 

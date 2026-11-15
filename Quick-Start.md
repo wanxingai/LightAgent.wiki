@@ -10,6 +10,16 @@ For version-pinned examples and a choice between native models and the Codex CLI
 
 ## Install
 
+Choose the base package for ordinary use, specific extras for selected integrations, or `all` for every optional Python SDK:
+
+```bash
+pip install lightagent
+pip install 'lightagent[mcp,mem0]'
+pip install 'lightagent[all]'
+```
+
+See the [optional dependencies table](V1-Operations-and-Migration-en#choose-optional-dependencies). For the exact v1.0.0 GitHub tag:
+
 ```bash
 python -m pip install 'git+https://github.com/wanxingai/LightAgent.git@v1.0.0'
 ```

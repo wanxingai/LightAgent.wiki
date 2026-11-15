@@ -4,7 +4,17 @@
 
 Applies to [LightAgent v1.0.0](https://github.com/wanxingai/LightAgent/releases/tag/v1.0.0). The default Agent in this guide uses an OpenAI-compatible Chat Completions service. To use an authenticated local Codex CLI instead of configuring a model API, see [Agent Backends and Codex](V1-Agent-Backends-en).
 
-## 1. Install the pinned version
+## 1. Choose how to install
+
+The base package is enough for chat, Python tools, Skills, workflows, and local tracing. Select extras for the external integrations you need, or use `all` to install every optional Python dependency at once. These are **the same LightAgent package**, not different versions. Choose one of the following:
+
+```bash
+pip install lightagent
+pip install 'lightagent[mcp,mem0]'
+pip install 'lightagent[all]'
+```
+
+Without a version pin, pip resolves the package from your configured index. To pin PyPI v1.0.0, use `pip install 'lightagent==1.0.0'` or `pip install 'lightagent[all]==1.0.0'`. The [base and optional dependencies table](V1-Operations-and-Migration-en#choose-optional-dependencies) explains what each extra installs and what you still need to configure.
 
 Use an isolated virtual environment with Python 3.10–3.13, the versions verified by this release's CI. These commands install the GitHub tag, regardless of which version is on PyPI:
 

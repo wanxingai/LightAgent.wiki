@@ -6,21 +6,34 @@
 
 ## 选择可选依赖
 
-基础安装包含 Skills 和 PyYAML，没有 `skills` extra。以下集成按需安装。以 MCP 和 Langfuse 为例：
+基础包的直接依赖是 OpenAI SDK、HTTPX、jsonschema 和 PyYAML。原生 Agent、Python 工具、Skills、核心工作流（LightFlow / LightDAG）、本地 Trace 和内置记忆协议均不要求 extras；没有 `skills` extra。基础包本身不会安装模型服务。
 
 ```bash
-python -m pip install 'lightagent[mcp,langfuse] @ git+https://github.com/wanxingai/LightAgent.git@v1.0.0'
+pip install lightagent
+pip install 'lightagent[mcp,langfuse]'
+pip install 'lightagent[all]'
 ```
 
-| Extra | 用途 | 基础用法是否需要 |
+第一条装基础包；第二条只追加 MCP 和 Langfuse 相关依赖；第三条追加下表全部 SDK。已经装过基础包的环境也可以补装 extra。用 PyPI 的 `==1.0.0` 固定版本，或直接从 GitHub 标签安装：
+
+```bash
+pip install 'lightagent[all]==1.0.0'
+python -m pip install 'lightagent[all] @ git+https://github.com/wanxingai/LightAgent.git@v1.0.0'
+```
+
+下表依据 [PyPI v1.0.0](https://pypi.org/project/lightagent/1.0.0/) 和 [该标签的包配置](https://github.com/wanxingai/LightAgent/blob/v1.0.0/pyproject.toml)。表中的 SDK 都是可选的。
+
+| Extra | Python 依赖 | 何时需要 |
 | --- | --- | --- |
-| `mcp` | MCP SDK、工具连接与 stdio 服务 | 否；Codex App Server 动态工具桥也不依赖 MCP 传输。 |
-| `mem0` | Mem0 记忆后端 | 否；自定义记忆不需要 Mem0。 |
-| `langfuse` | Langfuse 外部观测 | 否；本地 trace 不受影响。 |
-| `litellm` | LiteLLM 模型路由 | 否；常规 OpenAI 兼容连接不需要。 |
-| `oss`、`nos` | boto3 对象存储集成 | 否；按具体工具安装。 |
-| `signing` | Ed25519 Provider 验签 | 否；启用签名契约时缺失依赖会拒绝。 |
-| `all` | 以上 Python extras 的汇总 | 不等于安装 Codex CLI、浏览器、Docker 或 LightResearch。 |
+| `mcp` | `mcp` | 连接 MCP 工具服务器或提供 MCP stdio 服务；Codex 动态工具桥本身不需要它。 |
+| `mem0` | `mem0ai` | 使用 Mem0 记忆后端；自定义记忆和 SharedMemoryPool 不需要它。 |
+| `langfuse` | `langfuse` | 发送 Trace 到 Langfuse；本地 Trace 不需要它。 |
+| `litellm` | `litellm` | 使用 LiteLLM 模型路由；常规 OpenAI 兼容连接不需要它。 |
+| `oss` 或 `nos` | `boto3` | 使用对应对象存储工具；两组安装的是同一个 SDK。 |
+| `signing` | `cryptography` | 验证 Ed25519 Provider 签名。 |
+| `all` | 以上 SDK 的合集 | 需要多个集成或准备完整开发环境；生产建议只装实际用到的 extras。 |
+
+`all` **只安装 Python 依赖**，不会启用集成或写入凭据；不会安装 Codex CLI、Docker、浏览器、外部服务或 LightResearch。仍需按所用功能配置服务地址、授权和凭据。
 
 ## 可复制的离线验收路径
 

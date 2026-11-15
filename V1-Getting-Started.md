@@ -4,7 +4,17 @@
 
 适用版本：[LightAgent v1.0.0](https://github.com/wanxingai/LightAgent/releases/tag/v1.0.0)。本页的默认 Agent 使用 OpenAI 兼容的 Chat Completions 服务。想用已登录的本机 Codex CLI，而不是配置模型 API，请跳到 [执行后端与 Codex](V1-Agent-Backends)。
 
-## 1. 安装指定版本
+## 1. 选择安装方式
+
+如果只需要对话、Python 工具、Skills、工作流或本地 Trace，安装基础包即可。需要外部集成时再选择对应的 extra；想一次装齐可选 Python 依赖时使用 `all`。它们是**同一个 LightAgent 包**，不是不同版本。下面三种命令按需选择一种：
+
+```bash
+pip install lightagent
+pip install 'lightagent[mcp,mem0]'
+pip install 'lightagent[all]'
+```
+
+不指定版本时，pip 从配置的包索引解析；要固定 PyPI 的 v1.0.0，可用 `pip install 'lightagent==1.0.0'` 或 `pip install 'lightagent[all]==1.0.0'`。完整的 [基础与可选依赖对照表](V1-Operations-and-Migration#选择可选依赖) 说明每个 extra 装什么、还需要哪些配置。
 
 建议用 Python 3.10–3.13 和独立虚拟环境。这四个版本是该发布的 CI 验证范围。以下命令固定到 GitHub 标签，不依赖 PyPI 上的当前版本：
 
