@@ -1,5 +1,7 @@
 # 持久执行、Jobs 与 Subagents
 
+**简体中文** | [English](V1-Durable-Runtime-en)
+
 适用版本：v1.0.0。普通持久任务用 `ExecutionService`，不要求研究契约或浏览器界面。它不是通用分布式 Worker 队列。
 
 ## 一个无需模型的可重连任务

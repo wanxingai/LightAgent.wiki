@@ -1,5 +1,7 @@
 # 部署、升级与验收
 
+**简体中文** | [English](V1-Operations-and-Migration-en)
+
 适用版本：[LightAgent v1.0.0](https://github.com/wanxingai/LightAgent/releases/tag/v1.0.0)。普通调用可保持原样，持久状态和外部集成则要分别验收。不要把当前分支上的改动、PyPI 分发或历史开发记录混为这个标签的能力证明。
 
 ## 选择可选依赖

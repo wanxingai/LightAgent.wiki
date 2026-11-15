@@ -1,5 +1,7 @@
 # 执行后端与 Codex
 
+**简体中文** | [English](V1-Agent-Backends-en)
+
 适用版本：v1.0.0。「模型 Provider」提供模型 API；「Agent 后端」负责整个任务轮次。Codex CLI 属于后者，不是 `base_url` 的替代值。
 
 | 场景 | 入口 | 边界 |

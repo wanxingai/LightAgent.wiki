@@ -2,22 +2,24 @@
 
 LightAgent is a lightweight Python agent framework for building tool-using agents, memory-enabled agents, MCP-connected agents, Skills-first workflows, deterministic LightFlow workflows, and simple multi-agent collaboration.
 
-The versioned guide below documents [LightAgent v1.0.0](https://github.com/wanxingai/LightAgent/releases/tag/v1.0.0), not later changes on `main`. Existing English topic pages remain available as companion references.
+The guides below document [LightAgent v1.0.0](https://github.com/wanxingai/LightAgent/releases/tag/v1.0.0), not later changes on `main`. Existing English topic pages remain available as companion references.
 
-## v1.0.0 中文使用指南
+## v1.0.0 Guides / 中文使用指南
 
-第一次使用从「安装与第一个 Agent」开始。准备上线时，先读「安全、观测与评测」和「部署、升级与验收」。
+Start with installation, then read the safety and deployment guides before going to production. The English and Simplified Chinese guides share identical examples, including prompt text, and document the same version limits.
 
-| 目标 | 指南 | 示例 |
+第一次使用从「安装与第一个 Agent」开始。上线前请阅读安全和部署指南。中英文版使用相同的示例和版本限制。
+
+| English | 简体中文 | Examples / 示例 |
 | --- | --- | --- |
-| 安装并接入模型，处理结果、流式输出与错误 | [安装与第一个 Agent](V1-Getting-Started) | 基础对话、结构化结果、异步与 ToT |
-| 扩展工具、MCP、Skills 和连接器 | [工具和集成](V1-Tools-and-Integrations) | 本地 Python 工具、MCP 配置、Skills、浏览器与对象存储 |
-| 保存会话、用户偏好与可引用文档 | [记忆、会话与 RAG](V1-Memory-and-Knowledge) | SharedMemoryPool、Session 回放、SQLite 文档检索 |
-| 编排固定流程、角色交接或动态任务图 | [工作流与多 Agent](V1-Workflows) | LightFlow 审批恢复、LightSwarm、离线 LightDAG |
-| 用 Codex 或宿主后端执行工作区任务 | [执行后端与 Codex](V1-Agent-Backends) | 已登录 Codex CLI 调用、会话恢复、Worker 适配 |
-| 持久运行长任务，处理重启、取消与未知结果 | [持久执行、Jobs 与 Subagents](V1-Durable-Runtime) | 离线任务冷重连、预算、审批交互、历史备份 |
-| 构建权限边界，审计和评估运行 | [安全、观测与评测](V1-Safety-and-Evaluation) | 失败即拒绝的 Hook、Trace 汇总、离线回归、Provider 验签 |
-| 安装可选依赖、升级历史、验证部署 | [部署、升级与验收](V1-Operations-and-Migration) | 环境矩阵、wheel 检查、LightResearch 迁移与回退 |
+| [Installation and Your First Agent](V1-Getting-Started-en) | [安装与第一个 Agent](V1-Getting-Started) | Native chat, structured results, async / 对话、结构化结果、异步 |
+| [Tools and Integrations](V1-Tools-and-Integrations-en) | [工具和集成](V1-Tools-and-Integrations) | Python tools, MCP, Skills, storage / Python 工具、MCP、Skills、存储 |
+| [Memory, Sessions, and RAG](V1-Memory-and-Knowledge-en) | [记忆、会话与 RAG](V1-Memory-and-Knowledge) | Scoped memory, session replay, SQLite retrieval / 记忆隔离、回放、检索 |
+| [Workflows and Multiple Agents](V1-Workflows-en) | [工作流与多 Agent](V1-Workflows) | LightFlow approvals, LightSwarm, offline LightDAG / 审批、交接、离线动态任务图 |
+| [Agent Backends and Codex](V1-Agent-Backends-en) | [执行后端与 Codex](V1-Agent-Backends) | Authenticated local CLI and session resume / 本机 CLI 调用、会话恢复 |
+| [Durable Execution, Jobs, and Subagents](V1-Durable-Runtime-en) | [持久执行、Jobs 与 Subagents](V1-Durable-Runtime) | Reconnection, budgets, approvals, backups / 重连、预算、审批、备份 |
+| [Safety, Observability, and Evaluation](V1-Safety-and-Evaluation-en) | [安全、观测与评测](V1-Safety-and-Evaluation) | Fail-closed Hooks, trace, regression cases, signing / 策略拒绝、追踪、回归、验签 |
+| [Deployment, Migration, and Verification](V1-Operations-and-Migration-en) | [部署、升级与验收](V1-Operations-and-Migration) | CI matrix, wheel checks, LightResearch migration / 环境矩阵、wheel 检查、迁移 |
 
 ## Why LightAgent
 

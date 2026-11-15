@@ -2,6 +2,17 @@
 
 - [Home](Home)
 
+## v1.0.0 English Guides
+
+- [Installation and Your First Agent](V1-Getting-Started-en)
+- [Tools and Integrations](V1-Tools-and-Integrations-en)
+- [Memory, Sessions, and RAG](V1-Memory-and-Knowledge-en)
+- [Workflows and Multiple Agents](V1-Workflows-en)
+- [Agent Backends and Codex](V1-Agent-Backends-en)
+- [Durable Execution, Jobs, and Subagents](V1-Durable-Runtime-en)
+- [Safety, Observability, and Evaluation](V1-Safety-and-Evaluation-en)
+- [Deployment, Migration, and Verification](V1-Operations-and-Migration-en)
+
 ## v1.0.0 中文指南
 
 - [安装与第一个 Agent](V1-Getting-Started)

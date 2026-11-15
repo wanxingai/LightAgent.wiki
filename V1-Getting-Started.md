@@ -1,5 +1,7 @@
 # 安装与第一个 Agent
 
+**简体中文** | [English](V1-Getting-Started-en)
+
 适用版本：[LightAgent v1.0.0](https://github.com/wanxingai/LightAgent/releases/tag/v1.0.0)。本页的默认 Agent 使用 OpenAI 兼容的 Chat Completions 服务。想用已登录的本机 Codex CLI，而不是配置模型 API，请跳到 [执行后端与 Codex](V1-Agent-Backends)。
 
 ## 1. 安装指定版本
