@@ -19,6 +19,7 @@ Start with installation, then read the safety and deployment guides before going
 | [Agent Backends and Codex](V1-Agent-Backends-en) | [执行后端与 Codex](V1-Agent-Backends) | Authenticated local CLI and session resume / 本机 CLI 调用、会话恢复 |
 | [Durable Execution, Jobs, and Subagents](V1-Durable-Runtime-en) | [持久执行、Jobs 与 Subagents](V1-Durable-Runtime) | Reconnection, budgets, approvals, backups / 重连、预算、审批、备份 |
 | [Safety, Observability, and Evaluation](V1-Safety-and-Evaluation-en) | [安全、观测与评测](V1-Safety-and-Evaluation) | Fail-closed Hooks, trace, regression cases, signing / 策略拒绝、追踪、回归、验签 |
+| [Usage, Cost Estimates, and Budgets](V1-Usage-and-Cost-en) | [用量统计、费用估算与预算](V1-Usage-and-Cost) | Token counts, pricing, missing usage / Token 计数、计价、缺失用量 |
 | [Deployment, Migration, and Verification](V1-Operations-and-Migration-en) | [部署、升级与验收](V1-Operations-and-Migration) | CI matrix, wheel checks, LightResearch migration / 环境矩阵、wheel 检查、迁移 |
 
 ## Why LightAgent

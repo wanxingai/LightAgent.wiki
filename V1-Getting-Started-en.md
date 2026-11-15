@@ -88,6 +88,8 @@ print(result.usage, result.trace_id)
 | `agent.run(query, stream=True, result_format="event")` | An iterator of `StreamEvent` objects; dispatch by `type` and `data`. |
 | `await agent.arun(query)` | Use in async applications. In streaming mode, await the iterator, then consume it with `async for`. |
 
+See [Usage and Budgets](V1-Usage-and-Cost-en) for token counts, cost estimates, and missing usage.
+
 Continue with the `agent` created above:
 
 ```python

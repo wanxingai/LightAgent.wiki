@@ -11,6 +11,7 @@
 - [Agent Backends and Codex](V1-Agent-Backends-en)
 - [Durable Execution, Jobs, and Subagents](V1-Durable-Runtime-en)
 - [Safety, Observability, and Evaluation](V1-Safety-and-Evaluation-en)
+- [Usage, Cost Estimates, and Budgets](V1-Usage-and-Cost-en)
 - [Deployment, Migration, and Verification](V1-Operations-and-Migration-en)
 
 ## v1.0.0 中文指南
@@ -22,6 +23,7 @@
 - [执行后端与 Codex](V1-Agent-Backends)
 - [持久执行、Jobs 与 Subagents](V1-Durable-Runtime)
 - [安全、观测与评测](V1-Safety-and-Evaluation)
+- [用量统计、费用估算与预算](V1-Usage-and-Cost)
 - [部署、升级与验收](V1-Operations-and-Migration)
 
 ## English References

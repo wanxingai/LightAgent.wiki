@@ -49,6 +49,8 @@ print(result.error)
 
 ## Trace、日志与回归评测
 
+要读取用量、按 token 估算费用或区分缺失数据，请先看[用量统计与预算](V1-Usage-and-Cost)。
+
 用 `agent.run(..., result_format="object", trace=True)` 读取 `trace_id` 与事件。常见事件包括 run 开始/结束、模型请求、工具调用/结果、审批、Hook 决策、Guardrail 阻断和错误；用 `parent_trace_id` / `run_group_id` 串联委托与子流程。用 `agent.summarize_trace()` 汇总延迟、重试、工具、审批和 token；`JsonlTraceExporter` 适合输出本地审计文件。原始工具参数和输出可能是敏感数据，对外导出前先脱敏并配置访问和保留策略。Langfuse 是可选 `langfuse` extra；本地 Trace 不要求 SDK。详见 [Trace 参考](https://github.com/wanxingai/LightAgent/blob/v1.0.0/docs/tracing.md) 和 [Langfuse 配置](Langfuse-Observability)。
 
 下面用稳定的本地 target 做一条不依赖模型的回归。应用可以换成真实 Agent、LightFlow 或测试替身，加上必须/禁止的工具、指定事件、延迟、恢复与业务断言。

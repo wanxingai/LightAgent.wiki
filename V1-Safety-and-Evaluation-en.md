@@ -49,6 +49,8 @@ Configure `HumanApprovalHook(store=..., tools={...})` for protected tools or han
 
 ## Traces, logs, and regression evaluation
 
+See [Usage and Budgets](V1-Usage-and-Cost-en) for reported token counts, cost estimates, and missing usage.
+
 Use `agent.run(..., result_format="object", trace=True)` to read `trace_id` and events. Typical events cover run start/end, model requests, tool calls/results, reviews, Hook decisions, Guardrail blocks, and errors. Link delegated runs with `parent_trace_id` and `run_group_id`. `agent.summarize_trace()` summarizes latency, retries, tools, review, and token usage; `JsonlTraceExporter` exports local audit files. Raw tool arguments or outputs can contain sensitive data. Redact them before export and configure access and retention. Langfuse is an optional `langfuse` extra, not a requirement for local tracing. See [Trace Reference](https://github.com/wanxingai/LightAgent/blob/v1.0.0/docs/tracing.md) and [Langfuse Configuration](Langfuse-Observability).
 
 Use a deterministic local target for a model-free regression. Replace it with a real Agent, LightFlow, or a test double to assert required or forbidden tools, trace events, latency, recovery, and domain rules:

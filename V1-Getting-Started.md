@@ -88,6 +88,8 @@ print(result.usage, result.trace_id)
 | `agent.run(query, stream=True, result_format="event")` | `StreamEvent` 迭代，按 `type`、`data` 分发。 |
 | `await agent.arun(query)` | 在异步应用内调用；流式模式等待取得迭代器后用 `async for`。 |
 
+查看如何读取 token、估算费用和处理缺失记录，见[用量统计与预算](V1-Usage-and-Cost)。
+
 接续上面的 `agent`：
 
 ```python
