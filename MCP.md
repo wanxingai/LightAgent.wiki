@@ -1,6 +1,6 @@
 # MCP
 
-LightAgent can register tools from Model Context Protocol servers. It supports stdio and SSE transports through the `mcp` Python package.
+LightAgent can register tools from Model Context Protocol servers. In v1.0.0, install the optional `mcp` extra to use stdio, SSE, or Streamable HTTP. See the [v1.0.0 integrations guide](V1-Tools-and-Integrations) for installation, credentials, and session cleanup.
 
 ## Configuration Shape
 

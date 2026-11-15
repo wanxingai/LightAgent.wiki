@@ -2,6 +2,8 @@
 
 This guide covers practical upgrades across recent LightAgent versions.
 
+For an upgrade to v1.0.0, start with [deployment, migration, and verification](V1-Operations-and-Migration), particularly for optional dependencies, historical backups, and the separate LightResearch extension. The sections below describe earlier version transitions.
+
 ## Summary
 
 - Existing `agent.run("hello")` code remains compatible.

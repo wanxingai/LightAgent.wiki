@@ -2,6 +2,8 @@
 
 LightAgent has internal structured traces through `trace=True`. It also exposes `tracetools` configuration for Langfuse-style observability.
 
+Langfuse is optional in v1.0.0. Use `python -m pip install 'lightagent[langfuse] @ git+https://github.com/wanxingai/LightAgent.git@v1.0.0'` when you need the SDK. See [trace and evaluation](V1-Safety-and-Evaluation) for the SDK-free path.
+
 ## Internal Trace First
 
 Start with built-in trace events:

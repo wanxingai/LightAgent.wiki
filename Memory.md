@@ -36,7 +36,7 @@ Use a stable `user_id`. Memory quality and isolation depend on it.
 Install Mem0:
 
 ```bash
-pip install mem0ai
+python -m pip install 'lightagent[mem0] @ git+https://github.com/wanxingai/LightAgent.git@v1.0.0'
 ```
 
 Adapter shape:

@@ -18,9 +18,9 @@ Mitigation:
 - use `result_format="object"` and `trace=True`
 - keep tool schemas small and explicit
 
-## No Durable Execution Yet
+## Durable Execution Is Explicit
 
-LightAgent does not yet provide durable run storage, checkpointing, or `agent.resume(run_id)`.
+Default `agent.run()` is not a durable task. Use [LightFlow checkpoints](V1-Workflows) for fixed workflows, [LightDAG](V1-Workflows) for dynamic verified graphs, or [ExecutionService](V1-Durable-Runtime) for reconnectable long-running tasks. There is no generic `LightAgent.resume(run_id)`.
 
 Mitigation:
 
@@ -28,13 +28,13 @@ Mitigation:
 - persist external side effects in your application layer
 - store important intermediate outputs outside the agent process
 
-Durable execution is on the roadmap.
+v1.0.0 durable execution is single-host and does not guarantee exactly-once external side effects.
 
 ## LightSwarm Is Lightweight Routing
 
 `LightSwarm` is useful for simple agent handoff, but it is not a deterministic workflow engine.
 
-Use a workflow layer in your application when you need explicit step dependencies, retry policies per step, human approval gates, durable state, or strict audit trails.
+Use [LightFlow or LightDAG](V1-Workflows) when you need explicit dependencies, verification, or durable state.
 
 ## MCP Session Lifecycle Is Basic
 
@@ -49,7 +49,7 @@ Mitigation:
 
 ## Built-in Python Execution Tools Are Powerful
 
-Built-in Python execution tools can be risky in untrusted contexts.
+Legacy arbitrary-Python tools are not registered by default and are blocked in model/tool dispatch. Direct trusted application calls are not sandboxed; see the [v1.0.0 safety guide](V1-Safety-and-Evaluation).
 
 Mitigation:
 
@@ -71,7 +71,7 @@ Mitigation:
 
 ## Skills Are Not Signed Packages
 
-Skills are local directories with `SKILL.md` and optional scripts, references, and assets. LightAgent does not currently verify signatures or package provenance.
+Default Skill discovery is not a trust approval mechanism. v1.0.0 supports explicit [Provider attestation and host trust approval](V1-Safety-and-Evaluation), including attestation for Skill bundles when the host opts in.
 
 Mitigation:
 

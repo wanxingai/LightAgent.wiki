@@ -122,7 +122,7 @@ import asyncio
 asyncio.run(agent.setup_mcp(mcp_setting=mcp_settings))
 ```
 
-LightAgent 支持 stdio 和 SSE MCP server。更多内容见 [MCP](MCP)。
+v1.0.0 安装 `mcp` extra 后支持 stdio、SSE 和 Streamable HTTP；详情见 [工具和集成](V1-Tools-and-Integrations)。
 
 ## Skills 和 Tools 有什么区别？
 

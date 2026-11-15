@@ -138,6 +138,6 @@ LightFlow validates common workflow mistakes before execution:
 
 ## Current Scope
 
-The v0.8.0 implementation is focused on non-streaming deterministic workflows. Durable execution, human approval nodes, persisted state, and resume support are planned for later versions.
+LightFlow remains a fixed, non-streaming workflow engine. v1.0.0 supports JSON checkpoints, approval nodes, resume, and selective reruns. See the runnable [v1.0.0 approval and resume example](V1-Workflows) for the current behavior. Use LightDAG or ExecutionService for dynamic verified graphs or ordinary reconnectable workloads respectively.
 
 See the runnable example in [`example/10.lightflow.py`](https://github.com/wanxingai/LightAgent/blob/main/example/10.lightflow.py) and the focused tests in [`tests/test_lightflow.py`](https://github.com/wanxingai/LightAgent/blob/main/tests/test_lightflow.py).

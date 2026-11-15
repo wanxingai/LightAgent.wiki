@@ -2,6 +2,8 @@
 
 This page summarizes the public API surface used by most LightAgent applications. It is not a replacement for source code, but it should be enough to wire an application without reading every module.
 
+For v1.0.0, also see the [tagged public API inventory](https://github.com/wanxingai/LightAgent/blob/v1.0.0/docs/public_api_compatibility.md), the [backend guide](V1-Agent-Backends), [durable execution and Jobs](V1-Durable-Runtime), and [security and evaluation](V1-Safety-and-Evaluation). The constructor and calls below focus on the native Agent path.
+
 ## Imports
 
 ```python

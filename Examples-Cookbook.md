@@ -1,6 +1,6 @@
 # Examples Cookbook
 
-The repository includes runnable examples under [`example/`](https://github.com/wanxingai/LightAgent/tree/main/example). They are the best starting point for testing a capability in isolation.
+The v1.0.0 repository includes runnable examples under [`example/`](https://github.com/wanxingai/LightAgent/tree/v1.0.0/example). The [versioned offline walkthrough](V1-Operations-and-Migration) covers examples 13–17: RAG, dynamic DAG, durable tasks, Jobs and history, and signed Providers. The [Codex guide](V1-Agent-Backends) has a separate authenticated CLI example.
 
 ## Before Running Examples
 

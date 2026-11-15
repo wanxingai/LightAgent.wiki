@@ -17,12 +17,7 @@ Recommended controls:
 
 ## Built-in Tools
 
-Built-in Python execution tools are powerful. Before enabling them in production:
-
-- restrict who can access them
-- isolate execution environments
-- limit runtime, filesystem, and network access
-- review outputs before using them in high-impact workflows
+Legacy arbitrary-Python utilities are not registered by default in v1.0.0 and are blocked in model/tool dispatch. A direct trusted call is not a sandbox and is not safe for untrusted input. Use `safe_expression` for bounded arithmetic, or an independently isolated backend when controlled execution is required. See the [v1.0.0 safety guide](V1-Safety-and-Evaluation) for authorization, fail-closed hooks, approvals, trace redaction, and optional signed Providers.
 
 ## Memory Safety
 
@@ -35,7 +30,7 @@ Recommended defaults:
 - treat retrieved memory as untrusted context
 - do not allow one user's memory to overwrite trusted facts for another user
 
-See [Memory](Memory) and [Memory Security Guidance](https://github.com/wanxingai/LightAgent/blob/main/docs/memory_security.md).
+See [Memory](V1-Memory-and-Knowledge) and the tagged [Memory Security Guidance](https://github.com/wanxingai/LightAgent/blob/v1.0.0/docs/memory_security.md).
 
 ## MCP Safety
 
@@ -72,7 +67,5 @@ Recommended controls:
 
 ## Responsible Disclosure
 
-Report security issues through the repository security policy:
-
-https://github.com/wanxingai/LightAgent/blob/main/SECURITY.md
+Report sensitive details through [GitHub Private Vulnerability Reporting](https://github.com/wanxingai/LightAgent/security/advisories/new). See the repository's [security policy](https://github.com/wanxingai/LightAgent/blob/main/SECURITY.md).
 

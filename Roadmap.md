@@ -1,5 +1,7 @@
 # Roadmap
 
+This page retains historical plans. For shipped behavior use the [v1.0.0 guides](Home); for ongoing priorities use the repository's [current roadmap](https://github.com/wanxingai/LightAgent/blob/main/roadmap.md). Do not treat the old backlog below as a list of features missing from v1.0.0.
+
 This roadmap keeps LightAgent focused on its core identity:
 
 Lightweight core, composable Skills, reliable tool execution, observable traces, and OpenAI-compatible model support.

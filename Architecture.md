@@ -53,8 +53,15 @@ Named LightAgent.run() steps
 | `tracing.py` | Trace event recording |
 | `skills.py` | Skill discovery and activation |
 | `skill_tools.py` | Tools for listing and activating Skills |
-| `mcp_client_manager.py` | MCP stdio and SSE client integration |
+| `mcp_client_manager.py` | Optional MCP stdio, SSE, and Streamable HTTP client integration |
 | `errors.py` | Error taxonomy and formatting |
+| `session.py`, `runtime.py` | Versioned Session history, replay, context projection, and Runtime state |
+| `dag/` | Dynamic task graph, Worker outcomes, verifier-bound artifacts, and recovery |
+| `backends/` | Explicit native and Codex execution adapters, probing and session bindings |
+| `persistent/` | Reconnectable single-host tasks, transactional state, budgets, and interaction |
+| `security.py`, `supply_chain.py` | Capability authorization and opt-in Provider attestation |
+
+The diagram above is the native model loop, not the external Codex path. See [Agent Backends](V1-Agent-Backends) and [Durable Runtime](V1-Durable-Runtime) for the additional v1.0.0 paths.
 
 ## Extension Points
 

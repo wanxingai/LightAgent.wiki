@@ -20,12 +20,11 @@ The GitHub Actions workflow runs on:
 - Python 3.10
 - Python 3.11
 - Python 3.12
+- Python 3.13
 
-CI steps:
+The v1.0.0 [release CI](https://github.com/wanxingai/LightAgent/actions/runs/43710201265) builds the wheel, checks a base install without MCP, runs the core acceptance suite, and smoke-tests an installed wheel. It also tests MCP SDK versions 1.12.4, 1.30.0, and 2.3.0 in separate jobs.
 
-1. install requirements
-2. compile `LightAgent`
-3. run focused pytest suite
+The 15-minute soak is manually triggered. Real Codex, Mem0 Graph, Docker, and LightResearch integration checks are not ordinary PR matrix results. See the [v1.0.0 verification guide](V1-Operations-and-Migration) for exact scope and opt-in checks.
 
 Workflow file:
 

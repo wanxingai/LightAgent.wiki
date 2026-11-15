@@ -110,14 +110,7 @@ Tool names are validated as Python identifiers to avoid path traversal.
 
 ## Built-in Tools
 
-LightAgent registers several built-in tools:
-
-- `execute_python_code`
-- `execute_python_file`
-- `execute_python_code_stream`
-- `upload_file_to_oss`
-
-These are powerful tools. In production, review whether they should be exposed to every agent, especially when user input can influence code, files, network calls, or uploads.
+v1.0.0 uses the bounded `safe_expression` tool for simple data-only calculations. Legacy arbitrary-Python utilities are not registered by default and are blocked in model/tool dispatch. They must not be used for untrusted source. The storage integration requires an explicit `oss` or `nos` extra and appropriate storage authorization. See [Tools and Integrations](V1-Tools-and-Integrations) for examples and diagnostics.
 
 ## Dynamic Tool Generation
 

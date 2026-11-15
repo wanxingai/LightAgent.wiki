@@ -1,5 +1,7 @@
 # Quick Start
 
+For version-pinned examples and a choice between native models and the Codex CLI, see the [v1.0.0 getting started guide](V1-Getting-Started).
+
 ## Requirements
 
 - Python 3.10 or newer.
@@ -9,7 +11,7 @@
 ## Install
 
 ```bash
-pip install lightagent
+python -m pip install 'git+https://github.com/wanxingai/LightAgent.git@v1.0.0'
 ```
 
 For local development from a checkout:
@@ -21,7 +23,7 @@ pip install -e .
 Memory examples that use Mem0 also need:
 
 ```bash
-pip install mem0ai
+python -m pip install 'lightagent[mem0] @ git+https://github.com/wanxingai/LightAgent.git@v1.0.0'
 ```
 
 ## Configure Credentials

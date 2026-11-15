@@ -1,6 +1,20 @@
 # LightAgent
 
 - [Home](Home)
+
+## v1.0.0 中文指南
+
+- [安装与第一个 Agent](V1-Getting-Started)
+- [工具和集成](V1-Tools-and-Integrations)
+- [记忆、会话与 RAG](V1-Memory-and-Knowledge)
+- [工作流与多 Agent](V1-Workflows)
+- [执行后端与 Codex](V1-Agent-Backends)
+- [持久执行、Jobs 与 Subagents](V1-Durable-Runtime)
+- [安全、观测与评测](V1-Safety-and-Evaluation)
+- [部署、升级与验收](V1-Operations-and-Migration)
+
+## English References
+
 - [Quick Start](Quick-Start)
 - [Core Concepts](Core-Concepts)
 - [API Reference](API-Reference)
